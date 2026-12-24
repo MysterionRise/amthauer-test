@@ -8,27 +8,46 @@ The results received with the help of the R. Amthauer test allow:
 
 
 
+### Requirements
+
+Java 17 or newer to start Gradle. The build itself uses JDK 25, which Gradle downloads if it is not installed. On Windows, use `gradlew.bat` instead of `./gradlew`.
+
 ### How to run locally:
 
 ```sh
-$ gradlew run
+./gradlew run
 ```
 
-### How to build Jar executable:
+### How to run the tests:
 
 ```sh
-$ gradlew assemble
+./gradlew test
 ```
 
-You could later run jar (JDK is required) located in `build/distributions`
+The tests open a real window for a few seconds, so they need a display (on a Linux server, use `xvfb-run`).
 
-### How to build native package:
+### How to build a distribution (Java 25 is required to run it):
 
 ```sh
-$ gradlew jlink
+./gradlew assemble
 ```
 
-You could later run executable located in `build/image/bin`
+The archives are in `build/distributions`. Unpack one and run `bin/amthauer-test`. Like the native package below, it only
+works on the kind of system it was built on (for example, macOS on Apple silicon).
+
+### How to build a native package (no Java required to run it):
+
+```sh
+./gradlew jlink
+```
+
+Run `build/image/bin/Amthauer-test`.
+
+### Results
+
+Answers are saved to `<name>_<date>_<time>.csv` in the folder the app is started from. With `./gradlew run`, that is the
+project folder. Answers are written when the time for a section runs out, so leaving in the middle of a section loses that
+section's answers.
 
 [demo]: https://github.com/MysterionRise/kagan-figures/blob/master/src/main/resources/compare/DemoFullImage.png?raw=true "Demo"
 [Rudolf Amthauer]:  https://de.wikipedia.org/wiki/Rudolf_Amthauer
