@@ -4,7 +4,7 @@ plugins {
     alias(libs.plugins.jlink)
 }
 
-version = "0.1"
+version = "0.5"
 
 repositories {
     mavenCentral()
