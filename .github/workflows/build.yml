@@ -1,0 +1,25 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: gradle/actions/wrapper-validation@v6
+      # Zulu ships the jmods folder, which the jlink plugin needs.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: 25
+          cache: gradle
+      - name: Install a virtual display and GTK for the UI tests
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgtk-3-0t64
+      - run: xvfb-run --auto-servernum ./gradlew build jlink
